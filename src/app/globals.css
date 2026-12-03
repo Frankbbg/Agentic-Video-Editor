@@ -1,0 +1,234 @@
+@import "tailwindcss";
+
+:root {
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --radius-control: 8px;
+  --radius-panel: 12px;
+  --hit: 36px;
+  --type-body: 16px;
+  --type-label: 14px;
+  --type-meta: 12px;
+}
+
+@theme inline {
+  --bg: #0a0a0b;
+  --surface: #121214;
+  --surface-2: #1a1a1e;
+  --border: #2a2a30;
+  --text: #e8e8ec;
+  --muted: #c8c8d2;
+  --disabled: #9a9aa8;
+  --accent: #f5c518;
+  --accent-dim: #c9a012;
+  --playhead: #f97316;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-size: var(--type-body);
+  line-height: 1.5;
+}
+
+/* Reading text is 16px. Labels and buttons are 14px. Metadata is 12px. */
+.ui-card {
+  border-radius: var(--radius-panel);
+  background: var(--surface-2);
+  padding: var(--space-2);
+}
+
+.ui-quiet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--hit);
+  padding-inline: 12px;
+  border-radius: var(--radius-control);
+  border: 0;
+  background: transparent;
+  font-size: var(--type-label);
+  line-height: 1.25;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.ui-quiet:hover:not(:disabled) {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.ui-quiet:disabled {
+  color: var(--disabled);
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+.ui-quiet:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.ui-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--hit);
+  padding-inline: 16px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--accent);
+  font-size: var(--type-label);
+  font-weight: 600;
+  line-height: 1.25;
+  color: #000;
+  cursor: pointer;
+}
+
+.ui-primary:hover:not(:disabled) {
+  background: var(--accent-dim);
+}
+
+.ui-primary:disabled {
+  background: #3a3a42;
+  color: #d0d0d8;
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+.ui-primary:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.ui-input {
+  min-height: var(--hit);
+  width: 100%;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  padding-inline: 12px;
+  font-size: var(--type-label);
+  color: var(--text);
+}
+
+.ui-input:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.ui-seg {
+  display: flex;
+  gap: 4px;
+  border-radius: var(--radius-panel);
+  background: var(--bg);
+  padding: 4px;
+}
+
+.ui-seg button {
+  flex: 1;
+  min-height: var(--hit);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  padding-inline: 12px;
+  font-size: var(--type-label);
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.ui-seg button[aria-selected="true"] {
+  background: var(--surface-2);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+.ui-seg button:hover:not([aria-selected="true"]) {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.ui-seg button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.ui-label {
+  font-size: var(--type-label);
+  color: var(--muted);
+}
+
+.ui-meta {
+  font-size: var(--type-meta);
+  color: var(--muted);
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 20px;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: #3a3a44;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  border-radius: 999px;
+  border: 2px solid #1a1a1e;
+  background: #f4f4f6;
+}
+
+input[type="range"]::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: #3a3a44;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 999px;
+  background: #f4f4f6;
+}
+
+/* Subtle scrollbars (Firefox). WebKit uses native thin scrollbars where supported. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+/* Hide scrollbar but keep scroll on elements opting into .scrollbar-none */
+.scrollbar-none {
+  scrollbar-width: none;
+}
+
+/* Slightly thinner variant for dense panels. */
+.scrollbar-subtle {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+/* Timeline horizontal scroll tuning */
+.timeline-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
