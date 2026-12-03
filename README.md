@@ -1,6 +1,10 @@
-# Video Editor AI Website
+# Agentic Video Editor
 
-Next.js **15.5** agentic video editor: **SSE AI chat** drives **function-calling** tools that mutate a multi-track **timeline**, with **FFmpeg** export on the server.
+[![CI](https://github.com/Frankbbg/Agentic-Video-Editor/actions/workflows/ci.yml/badge.svg)](https://github.com/Frankbbg/Agentic-Video-Editor/actions/workflows/ci.yml)
+
+Edit multi-track video in the browser. Ask the AI to cut, caption, and duck music, then export the timeline with FFmpeg.
+
+![Editor with preview, timeline, AI chat, and media bin](docs/editor.png)
 
 ## Setup
 
@@ -9,15 +13,11 @@ npm install
 npm run dev
 ```
 
-Open the URL printed in the terminal (usually [http://localhost:3000](http://localhost:3000)). Configure **Settings** → provider (**Google Gemini** via `@google/genai` or **Kimi / Moonshot K3.x**), model, and API key.
+Open the URL printed in the terminal (usually [http://localhost:3000](http://localhost:3000)). In **Settings**, choose a provider (**Google Gemini** or **Kimi / Moonshot**), a model, and an API key.
 
-Requires **Node ≥ 22**.
+Requires **Node ≥ 22**, plus **ffmpeg** and **ffprobe** on your PATH.
 
-### Dev server: 500 errors or CSS `404` (`[root-of-the-server]....css`)
-
-- **Wrong port / zombie process:** If something else is already bound to port 3000, `next dev` may move to **3001**. Stop stray `node`/`next` processes, then run `npm run dev` again and use the printed URL.
-- **Stale Turbopack chunks:** With `npm run dev:turbo`, hard refresh after restart can 404 old CSS chunks. Stop dev, delete `.next`, restart, hard refresh (Ctrl+Shift+R).
-- **Default bundler:** `npm run dev` uses webpack. Use `npm run dev:turbo` only when you want Turbopack.
+`npm run dev` uses webpack. Use `npm run dev:turbo` only when you want Turbopack. A white page or a CSS `404` means the dev cache is stale: see [Dev server](docs/development.md#dev-server).
 
 ## Import media
 

@@ -46,6 +46,15 @@ Run **`npm test`** before merging risky changes to tools or FFmpeg planning.
 
 GitHub Actions (`.github/workflows/ci.yml`) runs **`npm ci`**, installs **FFmpeg**, then runs typecheck, lint, **`npm test`**, and **`npm run build`** on pushes and pull requests to **`main`** / **`master`**. The FFmpeg install is required because `build-command.test.ts` generates a real clip and runs one export.
 
+## Dev server
+
+`npm run dev` uses webpack. Use `npm run dev:turbo` only when you want Turbopack.
+
+A white page, a screen stuck on “Loading editor…”, or a CSS `404` (`[root-of-the-server]....css`) means the browser is loading scripts that are no longer on disk.
+
+- **Wrong port:** If something else is already bound to port 3000, `next dev` may move to **3001**. Stop the stray `node` or `next` process, run `npm run dev` again, and use the URL it prints.
+- **Stale cache:** Stop the dev server, delete `.next`, start `npm run dev` again, and hard refresh (Ctrl+Shift+R). This happens when `npm run build` writes into `.next` while the dev server is still running, and after a Turbopack restart that leaves old CSS chunks.
+
 ## Local data
 
 - **`.data/`** is gitignored; delete it to reset project/settings/jobs/media
@@ -57,4 +66,4 @@ GitHub Actions (`.github/workflows/ci.yml`) runs **`npm ci`**, installs **FFmpeg
 
 ## User-facing README
 
-The repository **`README.md`** covers setup, import/export, dev troubleshooting, and worker usage for humans; agents should prefer **`docs/README.md`** in this folder for structured navigation.
+The repository **`README.md`** covers setup, import, export, and worker usage. Dev-server recovery is in [Dev server](#dev-server) above. For the rest of the docs, start at [`docs/README.md`](README.md).
