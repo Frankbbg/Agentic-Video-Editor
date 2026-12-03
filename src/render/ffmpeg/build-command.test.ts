@@ -61,7 +61,11 @@ beforeAll(async () => {
     { encoding: "utf8" },
   );
   if (gen.status !== 0) {
-    throw new Error(`Failed to generate synth test media: ${gen.stderr}`);
+    const detail =
+      gen.stderr?.trim() ||
+      gen.error?.message ||
+      `ffmpeg exited with status ${String(gen.status)}`;
+    throw new Error(`Failed to generate synth test media: ${detail}`);
   }
 });
 

@@ -44,7 +44,7 @@ Run **`npm test`** before merging risky changes to tools or FFmpeg planning.
 
 ## CI
 
-GitHub Actions (`.github/workflows/ci.yml`) runs **`npm ci`**, **`npm run lint`**, **`npm test`**, and **`npm run build`** on pushes and pull requests to **`main`** / **`master`**.
+GitHub Actions (`.github/workflows/ci.yml`) runs **`npm ci`**, installs **FFmpeg**, then runs typecheck, lint, **`npm test`**, and **`npm run build`** on pushes and pull requests to **`main`** / **`master`**. The FFmpeg install is required because `build-command.test.ts` generates a real clip and runs one export.
 
 ## Local data
 
